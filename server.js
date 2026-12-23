@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const app = express();
 const server = http.createServer(app);
 
-const PORT = process.env.PORT || 10000;
+const PORT = Number(process.env.PORT) || 10000;
 const PUBLISHER_TOKEN = process.env.PUBLISHER_TOKEN;
 const VIEWER_TOKEN = process.env.VIEWER_TOKEN;
 
@@ -175,5 +175,12 @@ wss.on("connection", (ws) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log("RAKSHAK CCTV server running on port " + PORT);
+  const address = server.address();
+
+  console.log("================================");
+  console.log("RAKSHAK CCTV SERVER STARTED");
+  console.log("Host: 0.0.0.0");
+  console.log("Port:", address.port);
+  console.log("Address:", address.address);
+  console.log("================================");
 });
